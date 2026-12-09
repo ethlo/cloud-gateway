@@ -22,10 +22,3 @@ config-refresh:
 
 upstream:
   interval: PT10S
-
-# Config report (spring-config-reporter), logged at startup. Keys containing password, secret, key, token or
-# credential are masked, and so are passwords in URIs (user:password@). Route filters are masked too, as their
-# arguments can hold credentials (SetRequestHeader=Authorization, Basic ...), and so is the ClickHouse URL, which can
-# carry a password as a query parameter.
-config-reporter:
-  additional-keys-to-mask: filters,clickhouse.url

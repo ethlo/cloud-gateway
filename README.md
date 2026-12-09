@@ -385,9 +385,11 @@ At startup, [spring-config-reporter](https://github.com/ethlo/spring-config-repo
 are unused, set to their default, or override a default, with where each value comes from. Look for `Config report:` in
 the log.
 
-Values of keys containing `password`, `secret`, `key`, `token` or `credential`, passwords in URIs, route filters and the
-ClickHouse URL are masked. Add key fragments to mask with `config-reporter.additional-keys-to-mask` (keep `filters` and
-`clickhouse.url`), and turn the report off with `config-reporter.enabled: false`.
+Values of keys containing `password`, `secret`, `key`, `token` or `credential`, and passwords in the `user:password@`
+part of URIs are masked. The gateway also always masks route filters (their arguments can hold credentials), the
+ClickHouse URL and upstream `config-url`s, however the configuration is loaded. Other URLs, such as a route's `uri`, are
+shown as they are, so don't put credentials in their query strings. Add key fragments to mask with
+`config-reporter.additional-keys-to-mask`, and turn the report off with `config-reporter.enabled: false`.
 
 The `configusage` actuator endpoint gives the same report as JSON. It is not exposed by default: the actuator endpoints
 are not secured, so only add it to `management.endpoints.web.exposure.include` where the management port is not
