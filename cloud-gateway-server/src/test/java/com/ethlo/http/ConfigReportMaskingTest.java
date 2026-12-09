@@ -8,12 +8,20 @@ import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.context.TestPropertySource;
 
 @ExtendWith(OutputCaptureExtension.class)
+@TestPropertySource(properties = {
+        "config-reporter.additional-keys-to-mask=custom-fragment",
+        "my.custom-fragment=" + ConfigReportMaskingTest.CUSTOM_SECRET,
+        "upstream.services[0].name=config-report",
+        "upstream.services[0].config-url=http://localhost:9/config.yaml?access_token=" + ConfigReportMaskingTest.UPSTREAM_SECRET})
 class ConfigReportMaskingTest extends BaseTest
 {
     private static final String SHORTCUT_SECRET = "cfg-report-shortcut-secret";
     private static final String ARGS_SECRET = "cfg-report-args-secret";
+    static final String CUSTOM_SECRET = "cfg-report-custom-secret";
+    static final String UPSTREAM_SECRET = "cfg-report-upstream-secret";
 
     @DynamicPropertySource
     static void configure(DynamicPropertyRegistry registry)
@@ -37,6 +45,8 @@ class ConfigReportMaskingTest extends BaseTest
                 .containsPattern("routes\\[0]\\.filters\\[0]\\s*\\|\\s*\\*{6}")
                 .containsPattern("routes\\[0]\\.filters\\[1]\\.args\\.value\\s*\\|\\s*\\*{6}")
                 .containsPattern("http-logging\\.providers\\.clickhouse\\.url\\s*\\|\\s*\\*{6}")
-                .doesNotContain(SHORTCUT_SECRET, ARGS_SECRET, clickHouse().getPassword());
+                .containsPattern("upstream\\.services\\[0]\\.config-url\\s*\\|\\s*\\*{6}")
+                .containsPattern("my\\.custom-fragment\\s*\\|\\s*\\*{6}")
+                .doesNotContain(SHORTCUT_SECRET, ARGS_SECRET, CUSTOM_SECRET, clickHouse().getPassword());
     }
 }

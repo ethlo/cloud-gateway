@@ -387,9 +387,10 @@ the log.
 
 Values of keys containing `password`, `secret`, `key`, `token` or `credential`, and passwords in the `user:password@`
 part of URIs are masked. The gateway also always masks route filters (their arguments can hold credentials), the
-ClickHouse URL and upstream `config-url`s, however the configuration is loaded. Other URLs, such as a route's `uri`, are
-shown as they are, so don't put credentials in their query strings. Add key fragments to mask with
-`config-reporter.additional-keys-to-mask`, and turn the report off with `config-reporter.enabled: false`.
+ClickHouse URL and upstream `config-url`s, however the configuration is loaded. Other values, such as a route's `uri`,
+predicates and metadata, are shown as they are, so don't put credentials in them. Add key fragments to mask with
+`config-reporter.additional-keys-to-mask` in the configuration files, environment or command line (the gateway adds its
+own fragments to these when it starts), and turn the report off with `config-reporter.enabled: false`.
 
 The `configusage` actuator endpoint gives the same report as JSON. It is not exposed by default: the actuator endpoints
 are not secured, so only add it to `management.endpoints.web.exposure.include` where the management port is not
