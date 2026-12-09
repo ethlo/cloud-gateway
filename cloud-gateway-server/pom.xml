@@ -35,6 +35,12 @@
             <artifactId>lamebda-spring-webflux-starter</artifactId>
             <version>3.3.0</version>
         </dependency>
+        <!-- Logs which configuration properties are unused, redundant or overridden at startup -->
+        <dependency>
+            <groupId>com.ethlo.spring</groupId>
+            <artifactId>spring-config-reporter</artifactId>
+            <version>0.1.1</version>
+        </dependency>
 
         <!-- Test -->
         <dependency>

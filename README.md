@@ -379,6 +379,20 @@ This approach maintains a fallback order, with each layer serving as a backup if
 > To define paths with multiple segments, you need to wrap the YAML key in quotes and brackets to avoid stripping of slashes from the key!
 > I.e. to define `/foo/bar` you need to write `"[/foo/bar]"`.
 
+## Configuration report
+
+At startup, [spring-config-reporter](https://github.com/ethlo/spring-config-reporter) logs which configuration properties
+are unused, set to their default, or override a default, with where each value comes from. Look for `Config report:` in
+the log.
+
+Values of keys containing `password`, `secret`, `key`, `token` or `credential`, passwords in URIs, route filters and the
+ClickHouse URL are masked. Add key fragments to mask with `config-reporter.additional-keys-to-mask` (keep `filters` and
+`clickhouse.url`), and turn the report off with `config-reporter.enabled: false`.
+
+The `configusage` actuator endpoint gives the same report as JSON. It is not exposed by default: the actuator endpoints
+are not secured, so only add it to `management.endpoints.web.exposure.include` where the management port is not
+reachable from outside.
+
 ## Monitoring with Grafana
 
 Grafana is set up to visualize traffic data logged by Cloud Gateway. Access Grafana
